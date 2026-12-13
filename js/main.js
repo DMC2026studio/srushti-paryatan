@@ -1,4 +1,5 @@
 (function () {
+  document.documentElement.classList.add("js");
   var header = document.querySelector(".site-header");
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.getElementById("site-nav");

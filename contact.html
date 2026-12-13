@@ -7,9 +7,10 @@
   <meta name="description" content="Share your travel requirements with Shrushti Prayatan in Navi Mumbai. Send an inquiry or chat on WhatsApp to plan group, couple, Devdarshan or international tours.">
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="apple-touch-icon" href="assets/logo.png">
+  <meta name="theme-color" content="#062e31">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Rozha+One&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -17,13 +18,13 @@
   <header class="site-header">
     <div class="wrap header-bar">
       <a class="brand" href="index.html">
-        <img src="assets/logo.png" alt="Srushti Paryatan">
+        <img src="assets/logo.png" alt="" width="96" height="78">
         <span class="brand-name">Srushti Paryatan</span>
       </a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
-      <nav class="site-nav" id="site-nav">
+      <nav class="site-nav" id="site-nav" aria-label="Main">
         <a href="index.html">Home</a>
         <a href="tours.html">Tours &amp; Services</a>
         <a href="contact.html" aria-current="page">Contact</a>
@@ -35,9 +36,8 @@
   <main id="main">
     <section class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1600&q=80');">
       <div class="wrap">
-        <p class="eyebrow mr" lang="mr">महाराष्ट्र पर्यटन · संपर्क</p>
+        <p class="eyebrow eyebrow-light">Contact</p>
         <h1>Let’s Plan Your Next Journey</h1>
-        <p class="hero-marathi" lang="mr">पर्यटन, तुमच्यासोबत.</p>
         <p>Share your travel requirements and our team will get in touch with you.</p>
       </div>
     </section>
@@ -45,7 +45,7 @@
     <section class="section">
       <div class="wrap contact-grid">
         <div>
-          <div class="gold-line"></div>
+          <p class="eyebrow">Send an inquiry</p>
           <h2>Travel inquiry</h2>
           <p class="lead">This form stays on your device for now. After you send it, WhatsApp is the fastest way for the team to reply.</p>
           <form id="inquiry-form" novalidate>
@@ -95,7 +95,7 @@
                 <textarea name="message" rows="5" placeholder="Dates, cities, special requests"></textarea>
               </label>
             </div>
-            <p style="margin-top:22px;">
+            <p class="form-actions">
               <button class="btn btn-primary" type="submit">Send Inquiry</button>
             </p>
           </form>
@@ -110,7 +110,7 @@
           <h2>Prefer WhatsApp?</h2>
           <p>Chat with us directly and tell us about your travel plans.</p>
           <p><a class="btn btn-whatsapp" data-whatsapp>Chat on WhatsApp</a></p>
-          <div style="margin-top:28px;">
+          <div class="panel-details">
             <h3>Shrushti Prayatan</h3>
             <p>Navi Mumbai, Maharashtra, India</p>
             <p>Phone: <span data-phone></span><br>
@@ -124,6 +124,7 @@
 
     <section class="section" style="padding-top:0;">
       <div class="wrap">
+        <p class="eyebrow">Find us</p>
         <h2>Location</h2>
         <p class="lead">Map placeholder for Navi Mumbai. Replace this with the exact office location when it is confirmed.</p>
         <iframe class="map" title="Map of Navi Mumbai, Maharashtra" src="https://maps.google.com/maps?q=Navi%20Mumbai%20Maharashtra&amp;t=&amp;z=12&amp;ie=UTF8&amp;iwloc=&amp;output=embed" loading="lazy"></iframe>
