@@ -1,26 +1,27 @@
-# Shrushti Prayatan
+# Srushti Paryatan
 
-3-page travel website for a Navi Mumbai tour company.
+Travel website for Srushti Paryatan, New Panvel. English and Marathi. Plain HTML, CSS and JavaScript, no build step.
 
 ## Pages
 
-- `index.html` — Home
-- `tours.html` — Tours & Services
-- `contact.html` — Inquiry form and WhatsApp
+- `index.html`: Home
+- `tours.html`: Tours & Services (state wise, day wise, country wise)
+- `blog.html` and `blog-*.html`: Blog
+- `contact.html`: enquiry form (WhatsApp, email, PDF)
+- `credits.html`: photo credits (required by the photo licences)
+
+## Editing
+
+- **Phone, email, WhatsApp number:** `js/config.js`. The PDF footer in `contact.html` and the `noscript` line in `tours.html` repeat them.
+- **Marathi:** next to the English in the HTML, in `data-mr="..."`. Attributes use `data-mr-placeholder`, `data-mr-alt` and so on.
+- **States, countries, itineraries:** `js/tours-data.js`. The comment at the top shows how to add an itinerary.
 
 ## Before going live
 
-Edit `js/config.js` and replace:
-
-- `whatsappNumber` (digits only, with country code, e.g. `9198XXXXXXXX`)
-- `phone`
-- `email`
-- `address`
-- `hours`
-- social links
-
-Replace placeholder reviews on the home page with real testimonials.
+- Replace the placeholder reviews on the home page, or remove the section.
+- Have the client proofread the Marathi.
+- Add the client's itineraries and confirm the country list.
 
 ## How to open
 
-Open `index.html` in a browser, or serve the folder with any static server.
+Serve the folder with any static server, for example `python -m http.server 5510`.

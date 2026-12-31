@@ -1,41 +1,22 @@
 /**
- * Shrushti Prayatan — central business configuration
- * Replace placeholder contact values before going live.
+ * Srushti Paryatan: contact details used on every page.
  */
 window.SITE = {
-  name: "Shrushti Prayatan",
-  tagline: "एक अनुभव... सृष्टी विविधतेचा...",
-  taglineEn: "Travel planned around you",
-  category: "Travel & Tourism",
-  city: "Navi Mumbai",
-  state: "Maharashtra",
-  country: "India",
-  address: "[Add street address], Navi Mumbai, Maharashtra, India",
-  phone: "[Add phone number]",
-  email: "[Add email address]",
-  hours: "[Add business hours]",
-  whatsappNumber: "91XXXXXXXXXX",
-  whatsappMessage:
-    "Hello Shrushti Prayatan, I would like to inquire about your tour packages.",
-  instagram: "#",
-  facebook: "#",
-  youtube: "#",
-  mapEmbed:
-    "https://maps.google.com/maps?q=Navi%20Mumbai%20Maharashtra&t=&z=12&ie=UTF8&iwloc=&output=embed",
-  stats: [
-    { value: "4+", label: "Years experience" },
-    { value: "100+", label: "Group trips" },
-    { value: "Multiple", label: "Budget options" },
-    { value: "Domestic + International", label: "Tours" }
-  ]
+  name: "Srushti Paryatan",
+  phone: "+91 90828 89331",
+  email: "srushtiparyatan.panvel@gmail.com",
+  address: "New Panvel, Maharashtra 410206",
+  whatsappNumber: "919082889331", // digits only, with country code
+  whatsappMessage: {
+    en: "Hello Srushti Paryatan, I would like to enquire about a tour.",
+    mr: "नमस्कार सृष्टी पर्यटन, मला सहलीबद्दल माहिती हवी आहे."
+  }
 };
 
 window.whatsappUrl = function (message) {
-  var text = message || window.SITE.whatsappMessage;
-  return (
-    "https://wa.me/" +
-    window.SITE.whatsappNumber +
-    "?text=" +
-    encodeURIComponent(text)
-  );
+  return "https://wa.me/" + window.SITE.whatsappNumber + "?text=" + encodeURIComponent(message);
+};
+window.mailUrl = function (subject, body) {
+  return "mailto:" + window.SITE.email + "?subject=" + encodeURIComponent(subject) +
+    (body ? "&body=" + encodeURIComponent(body.replace(/\n/g, "\r\n")) : "");
 };
