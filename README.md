@@ -14,6 +14,7 @@ Travel website for Srushti Paryatan, New Panvel. English and Marathi. Plain HTML
 
 - **Phone, email, WhatsApp number:** `js/config.js`. The PDF footer in `contact.html` and the `noscript` line in `tours.html` repeat them.
 - **Marathi:** next to the English in the HTML, in `data-mr="..."`. Attributes use `data-mr-placeholder`, `data-mr-alt` and so on.
+- **After changing any CSS or JS:** change the `?v=` number on the style and script links in every HTML page, so browsers load the new files.
 - **States and countries:** `js/tours-data.js`.
 - **Tour packages:** `js/packages-data.js`. The comment at the top explains the fields.
 
