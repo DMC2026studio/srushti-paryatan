@@ -434,9 +434,20 @@ p { text-wrap: pretty; }
   background: var(--forest-deep);
   border-block: 1px solid rgba(212, 143, 24, 0.3);
   padding: 18px 0;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  position: relative;
 }
+/* fade the names into the strip's own colour, not the strip into the page */
+.place-ticker::before,
+.place-ticker::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 1;
+  width: 6%;
+  background: linear-gradient(90deg, var(--forest-deep), rgba(0, 52, 59, 0));
+  pointer-events: none;
+}
+.place-ticker::after { inset: 0 0 0 auto; transform: scaleX(-1); }
 .place-ticker-track {
   display: flex;
   width: max-content;
