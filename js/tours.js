@@ -28,34 +28,51 @@
         '" aria-selected="' + on + '" aria-controls="' + panel + '" tabindex="' + (on ? 0 : -1) + '">' + esc(i[1]) + "</button>";
     }).join("") + "</div>";
   }
-  function itineraryList(list, withPlace) {
-    return list.map(function (i) {
-      var place = find(T.states.concat(T.countries), i.place);
-      return '<details class="itinerary"><summary>' + esc((withPlace ? t(place.name) + ": " : "") + t(i.title) + " (" + duration(i.nights) + ")") +
-        "</summary><ol>" + i.days.map(function (d) { return "<li>" + esc(t(d)) + "</li>"; }).join("") + "</ol></details>";
-    }).join("");
+  function bullets(heading, cls, items) {
+    return '<div class="' + cls + '"><h4>' + esc(t(heading)) + "</h4><ul>" + items.map(function (x) { return "<li>" + esc(t(x)) + "</li>"; }).join("") + "</ul></div>";
+  }
+  function fullTitle(i) { // adds the state's name unless the title already has it
+    var place = t(find(T.states.concat(T.countries), i.place).name), title = t(i.title);
+    return title.indexOf(place) > -1 ? title : place + ": " + title;
+  }
+  function packageList(list, withPlace) {
+    return '<div class="packages">' + list.map(function (i) {
+      var terms = T.terms[i.terms];
+      return '<details class="itinerary"><summary><span class="pkg-title">' +
+        esc(withPlace ? fullTitle(i) : t(i.title)) + '</span><span class="pkg-meta">' +
+        esc(duration(i.nights) + " · " + i.stays.map(t).join(", ")) + '</span></summary><div class="pkg-body"><ol>' +
+        i.days.map(function (d, k) {
+          return "<li><h4>" + esc(t(["Day " + (k + 1), "दिवस " + (k + 1)]) + ": " + t(d[0])) + "</h4><p>" + esc(t(d[1])) + "</p></li>";
+        }).join("") + "</ol>" + (i.note ? '<p class="tour-note">' + esc(t(i.note)) + "</p>" : "") +
+        (terms ? '<div class="pkg-terms">' + bullets(["Included", "समाविष्ट"], "inc", terms.inc) + bullets(["Not included", "समाविष्ट नाही"], "exc", terms.exc) + "</div>"
+          : '<p class="tour-note">' + esc(t(["Ask us what is included in this package.", "या पॅकेजमध्ये काय समाविष्ट आहे ते आम्हाला विचारा."])) + "</p>") +
+        '<p class="tour-note">' + esc(t(["Rooms, rates and timings depend on availability. The day plan may change with weather, closures or local rules.", "खोल्या, दर आणि वेळा उपलब्धतेवर अवलंबून आहेत. हवामान, सुट्ट्या किंवा स्थानिक नियमांमुळे कार्यक्रम बदलू शकतो."])) +
+        '</p><a class="btn btn-primary" href="' + enquire({ destination: fullTitle(i), nights: i.nights }) + '">' +
+        esc(t(["Enquire about this package", "या पॅकेजची चौकशी करा"])) + "</a></div></details>";
+    }).join("") + "</div>";
   }
   var pending = ["Detailed itineraries are being prepared. Tell us your dates and we will plan the route with you.",
                  "सविस्तर कार्यक्रम तयार होत आहे. तुमच्या तारखा सांगा, आपण मिळून मार्ग ठरवू."];
 
   function placePanel(p) {
     var list = T.itineraries.filter(function (i) { return i.place === p.id; });
-    return '<div class="tour-panel" role="tabpanel" id="panel-place" aria-labelledby="tab-region-' + p.id + '">' +
+    return '<div role="tabpanel" id="panel-place" aria-labelledby="tab-region-' + p.id + '"><div class="tour-panel">' +
       '<img src="' + p.img + '" alt="' + esc(t(p.alt)) + '" onerror="this.parentNode.classList.add(\'no-photo\');this.remove()">' +
       '<div class="tour-panel-body"><h3>' + esc(t(p.name)) + "</h3><p>" +
       esc(t(["Places travellers often include. The final route is decided with you.", "प्रवासी सहसा निवडतात ती ठिकाणे. अंतिम मार्ग तुमच्याशी बोलून ठरतो."])) +
       '</p><ul class="chips">' + p.places.map(function (x) { return "<li>" + esc(t(x)) + "</li>"; }).join("") + "</ul>" +
-      "<h4>" + esc(t(["Itineraries", "सहलीचे कार्यक्रम"])) + "</h4>" +
-      (list.length ? itineraryList(list) : '<p class="tour-note">' + esc(t(pending)) + "</p>") +
-      '<a class="btn btn-primary" href="' + enquire({ destination: t(p.name) }) + '">' + esc(t(["Enquire about " + p.name[0], "चौकशी करा"])) + "</a></div></div>";
+      (list.length ? "" : "<h4>" + esc(t(["Itineraries", "सहलीचे कार्यक्रम"])) + '</h4><p class="tour-note">' + esc(t(pending)) + "</p>") +
+      '<a class="btn btn-primary" href="' + enquire({ destination: t(p.name) }) + '">' + esc(t(["Enquire about " + p.name[0], "चौकशी करा"])) + "</a></div></div>" +
+      (list.length ? '<h3 class="pkg-heading">' + esc(t([p.name[0] + " packages", p.name[1] + " पॅकेजेस"])) + "</h3>" + packageList(list) : "") + "</div>";
   }
   function daysPanel(n) {
     var list = T.itineraries.filter(function (i) { return i.nights === n && find(T.states, i.place); });
-    return '<div class="tour-panel no-photo" role="tabpanel" id="panel-place" aria-labelledby="tab-region-' + n + '"><div class="tour-panel-body"><h3>' +
-      esc(duration(n)) + "</h3>" + (list.length ? itineraryList(list, true) : "<p>" + esc(t(pending)) + "</p>") +
+    return '<div role="tabpanel" id="panel-place" aria-labelledby="tab-region-' + n + '">' +
+      (list.length ? '<h3 class="pkg-heading">' + esc(duration(n)) + "</h3>" + packageList(list, true) : "") +
+      '<div class="tour-panel no-photo"><div class="tour-panel-body">' + (list.length ? "" : "<h3>" + esc(duration(n)) + "</h3><p>" + esc(t(pending)) + "</p>") +
       "<h4>" + esc(t(["Choose a destination to enquire for this duration", "या कालावधीसाठी चौकशी करायला ठिकाण निवडा"])) + '</h4><ul class="chips">' +
       T.states.map(function (s) { return '<li><a href="' + enquire({ destination: t(s.name), nights: n }) + '">' + esc(t(s.name)) + "</a></li>"; }).join("") +
-      "</ul></div></div>";
+      "</ul></div></div></div>";
   }
 
   function render() {

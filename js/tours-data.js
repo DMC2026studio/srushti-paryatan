@@ -1,10 +1,6 @@
 /**
- * Tour finder content. Text is [English, Marathi].
- *
- * To add an itinerary, append to `itineraries` below. It then shows under both
- * the State wise tab and the matching Day wise tab:
- *   { place: "kerala", nights: 4, title: ["Kerala backwaters", "..."],
- *     days: [["Day 1 plan", "..."], ["Day 2 plan", "..."]] }
+ * Places shown in the tour finder. Text is [English, Marathi].
+ * Packages for these places are in packages-data.js.
  */
 (function () {
   var W = "https://upload.wikimedia.org/wikipedia/commons/thumb/";
@@ -12,18 +8,16 @@
   function unsplash(id) { return "https://images.unsplash.com/photo-" + id + "?auto=format&fit=crop&w=1200&q=80"; }
 
   window.TOURS = {
-    itineraries: [],
-
-    durations: [3, 4, 5, 6, 7], // nights
+    durations: [3, 4, 5, 6, 7, 9], // nights
 
     states: [
       { id: "kerala", name: ["Kerala", "केरळ"], places: [["Munnar", "मुन्नार"], ["Alleppey backwaters", "अलेप्पी बॅकवॉटर्स"], ["Thekkady", "थेक्कडी"], ["Kochi", "कोची"], ["Kovalam", "कोवलम"]],
         img: wiki("e/ee", "House_Boat_DSW.jpg"), alt: ["Houseboat on the Kerala backwaters", "केरळच्या बॅकवॉटर्समधील हाउसबोट"] },
       { id: "south-india", name: ["South India", "दक्षिण भारत"], places: [["Madurai", "मदुराई"], ["Rameswaram", "रामेश्वरम"], ["Kanyakumari", "कन्याकुमारी"], ["Mysuru", "म्हैसूर"], ["Ooty", "उटी"], ["Hampi", "हंपी"]],
         img: wiki("d/dd", "Wide_angle_of_Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2804%29_%28cropped%29.jpg"), alt: ["Virupaksha Temple, Hampi", "विरुपाक्ष मंदिर, हंपी"] },
-      { id: "andaman", name: ["Andaman", "अंदमान"], places: [["Port Blair (Sri Vijaya Puram)", "पोर्ट ब्लेअर (श्री विजयपुरम)"], ["Cellular Jail", "सेल्युलर जेल"], ["Havelock (Swaraj Dweep)", "हॅवलॉक (स्वराज द्वीप)"], ["Neil (Shaheed Dweep)", "नील (शहीद द्वीप)"]],
+      { id: "andaman", name: ["Andaman", "अंदमान"], places: [["Port Blair (Sri Vijaya Puram)", "पोर्ट ब्लेअर (श्री विजयपुरम)"], ["Cellular Jail", "सेल्युलर जेल"], ["Havelock (Swaraj Dweep)", "हॅवलॉक (स्वराज द्वीप)"], ["Neil (Shaheed Dweep)", "नील (शहीद द्वीप)"], ["Baratang", "बाराटांग"]],
         img: wiki("1/1f", "Radha_Nagar_beach%2C_Havelock_Island%2C_Andamn%2C_India-_Sun_set_view.jpg"), alt: ["Sunset at Radhanagar Beach, Havelock Island", "राधानगर बीचवरील सूर्यास्त, हॅवलॉक"] },
-      { id: "himachal", name: ["Himachal Pradesh", "हिमाचल प्रदेश"], places: [["Shimla", "शिमला"], ["Manali", "मनाली"], ["Solang Valley", "सोलंग व्हॅली"], ["Dharamshala", "धर्मशाला"], ["Dalhousie", "डलहौसी"]],
+      { id: "himachal", name: ["Himachal Pradesh", "हिमाचल प्रदेश"], places: [["Shimla", "शिमला"], ["Manali", "मनाली"], ["Solang Valley", "सोलंग व्हॅली"], ["Dharamshala", "धर्मशाला"], ["Dalhousie", "डलहौसी"], ["Palampur", "पालमपूर"], ["Spiti Valley", "स्पिती व्हॅली"]],
         img: wiki("f/f1", "Solang_Valley_%2CManali%2C_Himachal_Pardes%2C_India.JPG"), alt: ["Solang Valley near Manali", "मनालीजवळील सोलंग व्हॅली"] },
       { id: "ladakh", name: ["Ladakh", "लडाख"], places: [["Leh", "लेह"], ["Nubra Valley", "नुब्रा व्हॅली"], ["Pangong Tso", "पँगाँग त्सो"], ["Thikse Monastery", "थिकसे मठ"]],
         img: wiki("e/e5", "Thikse_Monastery_.jpg"), alt: ["Thikse Monastery, Ladakh", "थिकसे मठ, लडाख"] },

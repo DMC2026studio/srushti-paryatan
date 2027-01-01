@@ -20,7 +20,7 @@ GitHub CLI account for this repo: **DMC2026studio** (also logged in: `hexiqonsol
 - "100+ group trips" removed; "Expertise in Customization" instead.
 - About, Vision, Mission and Our Focus are the client's own wording. Do not add claims.
 - "Where Would You Like To Go?" moved from Home to Tours.
-- Tours: Domestic (State wise / Day wise) and International (country wise). Client will supply itineraries; add them to `js/tours-data.js`.
+- Tours: Domestic (State wise / Day wise) and International (country wise). Andaman (6) and Himachal (6) packages added 1 Jan 2027 from client PDFs, in our own short wording without superlatives; add more in `js/packages-data.js`.
 - The country list was not in the brief. It is our suggestion until the client confirms.
 - Enquiry goes by WhatsApp **and** email. The site has no server: each opens prefilled and the visitor presses send.
 - PDF leaves out name, mobile and email. It uses browser print so Marathi renders correctly.
@@ -30,7 +30,8 @@ GitHub CLI account for this repo: **DMC2026studio** (also logged in: `hexiqonsol
 
 ```
 js/config.js      contact details
-js/tours-data.js  states, countries, itineraries
+js/tours-data.js  states, countries
+js/packages-data.js  tour packages, inclusions
 js/main.js        language switch, contact links, header
 js/tours.js       tour finder tabs
 js/enquiry.js     form, WhatsApp / email, PDF
